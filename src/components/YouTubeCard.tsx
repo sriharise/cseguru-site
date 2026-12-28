@@ -1,24 +1,11 @@
 // File: app/components/YouTubeCard.tsx
 "use client";
+import Image from "next/image";
 import { PlayCircle } from "lucide-react";
+import type { YouTubeVideo } from "@/types/youtube";
 
 interface VideoCardProps {
-  video?: {
-    id?: string | { videoId?: string };
-    snippet?: {
-      title?: string;
-      description?: string;
-      thumbnails?: {
-        medium?: {
-          url: string;
-        };
-      };
-    };
-    contentDetails?: {
-      duration?: string;
-      videoId?: string;
-    };
-  };
+  video?: YouTubeVideo;
 }
 
 function getWatchHours(duration: string | undefined): string {
@@ -39,7 +26,7 @@ export default function YouTubeCard({ video }: VideoCardProps) {
   }
 
   const title = video.snippet.title || "Untitled Video";
-  const thumbnailUrl = video.snippet.thumbnails?.medium?.url || "/fallback-thumbnail.jpg";
+  const thumbnailUrl = video.snippet.thumbnails?.medium?.url || "/logo.png";
   const watchDuration = getWatchHours(video.contentDetails?.duration);
 
   const videoId = video.contentDetails?.videoId || "";
@@ -62,9 +49,11 @@ const videoUrl = `https://www.youtube.com/watch?v=${videoId}`;
           target="_blank"
           rel="noopener noreferrer"
         >
-          <img
+          <Image
             src={thumbnailUrl}
             alt={title}
+            width={480}
+            height={270}
             className="rounded-md w-full"
           />
           <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 rounded-full bg-white p-1 group-hover:scale-110 group-hover:opacity-100 transition duration-300">

@@ -14,7 +14,7 @@ const navLinks = [
   { href: '/contact', label: 'Contact' },
 ];
 
-const SearchBox: React.FC<{ isMobile?: boolean }> = ({ isMobile }) => (
+const SearchBox: React.FC = () => (
   <div className={`bg-white shadow-md`}>
     <input
       type="text"
@@ -94,7 +94,7 @@ const Header: React.FC = () => {
                 {label}
               </Link>
             ))}
-            <SearchBox isMobile />
+            <SearchBox />
           </div>
         )}
       </header>

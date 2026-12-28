@@ -1,19 +1,14 @@
 // File: app/trainings/TrainingsPageClient.tsx
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import PlaylistCard from "./PlaylistCard";
+import type { YouTubePlaylist } from "@/types/youtube";
 
-interface Playlist {
-  id: string;
-  title: string;
-  videos: any[];
-}
-
-const fetchPlaylists = async (): Promise<Playlist[]> => {
+const fetchPlaylists = async (): Promise<YouTubePlaylist[]> => {
   try {
     const res = await fetch("/api/playlists");
-    const data = await res.json();
+    const data: { playlists?: YouTubePlaylist[] } = await res.json();
     return data.playlists || [];
   } catch {
     return [];
@@ -21,7 +16,7 @@ const fetchPlaylists = async (): Promise<Playlist[]> => {
 };
 
 export default function TrainingsPageClient() {
-  const [playlists, setPlaylists] = useState<Playlist[]>([]);
+  const [playlists, setPlaylists] = useState<YouTubePlaylist[]>([]);
   const [visibleCount, setVisibleCount] = useState(9);
   const [loading, setLoading] = useState(false);
 
@@ -29,7 +24,7 @@ export default function TrainingsPageClient() {
     fetchPlaylists().then(setPlaylists);
   }, []);
 
-  const handleScroll = () => {
+  const handleScroll = useCallback(() => {
     if (
       window.innerHeight + window.scrollY >= document.body.offsetHeight - 200 &&
       visibleCount < playlists.length &&
@@ -41,12 +36,12 @@ export default function TrainingsPageClient() {
         setLoading(false);
       }, 500);
     }
-  };
+  }, [loading, playlists.length, visibleCount]);
 
   useEffect(() => {
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
-  }, [visibleCount, playlists.length, loading]);
+  }, [handleScroll]);
 
   return (
     <section className="p-4">

@@ -1,5 +1,5 @@
 'use client';
-import { useState } from 'react';
+import { useState, type ChangeEvent, type FormEvent } from 'react';
 import ReCAPTCHA from 'react-google-recaptcha';
 import ContactBanner from '@/components/ContactBanner';
 import SocialIcons from '@/components/SocialIcons';
@@ -10,11 +10,11 @@ export default function ContactForm() {
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
 
-  const handleChange = (e: any) => {
+  const handleChange = (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     setForm({ ...form, [e.target.name]: e.target.value });
   };
 
-  const handleSubmit = async (e: any) => {
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!token) return alert('Please complete the CAPTCHA');
     setLoading(true);
@@ -28,7 +28,7 @@ export default function ContactForm() {
       const data = await res.json();
       if (data.success) setSubmitted(true);
         else alert(data.error || 'Something went wrong');
-      } catch (error) {
+      } catch {
         alert('Something went wrong while sending the message.');
       } finally {
         setLoading(false);

@@ -2,15 +2,17 @@
 import { useEffect, useState } from "react";
 import YouTubeCard from "@/components/YouTubeCard";
 import { Play } from "lucide-react";
+import Link from "next/link";
+import type { YouTubeVideo } from "@/types/youtube";
 
 export default function PlaylistVideosClient({ playlistId }: { playlistId: string }) {
-  const [videos, setVideos] = useState<any[]>([]);
+  const [videos, setVideos] = useState<YouTubeVideo[]>([]);
   const [playlistTitle, setPlaylistTitle] = useState("");
 
   useEffect(() => {
     const fetchVideos = async () => {
       const res = await fetch(`/api/playlist/${playlistId}`);
-      const data = await res.json();
+      const data: { videos?: YouTubeVideo[] } = await res.json();
       setVideos(data.videos || []);
     };
 
@@ -31,12 +33,12 @@ export default function PlaylistVideosClient({ playlistId }: { playlistId: strin
   return (
     <section className="p-6">
         <div className="sticky top-[80px] z-40 bg-white p-2 md:px-6 flex justify-end">
-            <a
+            <Link
                 href="/trainings"
                 className="text-sm text-white font-semibold bg-purple-800 border border-purple-300 px-3 py-1 rounded hover:bg-purple-100 hover:text-purple-800 transition"
             >
                 ← Back
-            </a>
+            </Link>
         </div>
       <h1 className="text-2xl font-bold text-center mb-6">{playlistTitle}</h1>
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">

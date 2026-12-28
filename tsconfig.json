@@ -14,7 +14,7 @@
     ],
     "module": "ESNext",
     "moduleResolution": "Bundler",
-    "jsx": "preserve",
+    "jsx": "react-jsx",
     "allowJs": true,
     "skipLibCheck": true,
     "esModuleInterop": true,
@@ -29,13 +29,20 @@
       }
     ]
   },
-  "types": ["node", "next", "next/navigation", "next/types/global"],
+  "types": [
+    "node",
+    "next",
+    "next/navigation",
+    "next/types/global"
+  ],
   "include": [
     "next-env.d.ts",
     "**/*.ts",
     "**/*.tsx",
-    ".next/types/**/*.ts"
-, "src/app/trainings/PlaylistCard.tsx"  ],
+    ".next/types/**/*.ts",
+    "src/app/trainings/PlaylistCard.tsx",
+    ".next/dev/types/**/*.ts"
+  ],
   "exclude": [
     ".next",
     "node_modules"

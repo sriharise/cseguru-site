@@ -69,7 +69,7 @@ export default function AboutPage() {
           <h2 className="text-2xl font-semibold text-green-700">Empowering the Next Generation of Tech Minds</h2>
           <p>
             At <strong>CSE Guru</strong>, we believe in making computer science education <em>simple, accessible, and impactful</em>.
-            Whether you're a student just starting out or a teacher looking for reliable resources, we’re here to help you succeed.
+            Whether you&apos;re a student just starting out or a teacher looking for reliable resources, we’re here to help you succeed.
           </p>
         </div>
 

@@ -3,6 +3,26 @@
 
 import { NextRequest, NextResponse } from "next/server";
 
+interface PlaylistItem {
+  snippet?: Record<string, unknown>;
+  contentDetails?: {
+    videoId?: string;
+  };
+}
+
+interface PlaylistItemsResponse {
+  items?: PlaylistItem[];
+}
+
+interface VideoDetailsResponse {
+  items?: Array<{
+    id?: string;
+    contentDetails?: {
+      duration?: string;
+    };
+  }>;
+}
+
 // Inline helper to convert ISO8601 duration to seconds
 function getVideoDurationInSeconds(duration: string | undefined): number {
   if (!duration) return 0;
@@ -30,10 +50,10 @@ try {
     `https://www.googleapis.com/youtube/v3/playlistItems?part=snippet,contentDetails&maxResults=50&playlistId=${playlistId}&key=${apiKey}`
   );
 
-  const playlistData = await playlistItemsRes.json();
+  const playlistData: PlaylistItemsResponse = await playlistItemsRes.json();
 const videoIds = (playlistData.items || [])
-  .map((v: any) => v.contentDetails?.videoId)
-  .filter(Boolean)
+  .map((video) => video.contentDetails?.videoId)
+  .filter((id): id is string => Boolean(id))
   .slice(0, 40)
   .join(",");
 
@@ -46,16 +66,19 @@ const videoDetailsRes = await fetch(
   `https://www.googleapis.com/youtube/v3/videos?part=contentDetails&id=${videoIds}&key=${apiKey}`
 );
 
-const videoDetailsData = await videoDetailsRes.json();
+const videoDetailsData: VideoDetailsResponse = await videoDetailsRes.json();
 const durations: Record<string, string> = {};
-(videoDetailsData.items || []).forEach((v: any) => {
-  durations[v.id] = v.contentDetails?.duration || "PT0M0S";
+(videoDetailsData.items || []).forEach((video) => {
+  if (video.id) {
+    durations[video.id] = video.contentDetails?.duration || "PT0M0S";
+  }
 });
 
-  const validVideos = (playlistData.items || []).filter((video: any) => {
+  const validVideos = (playlistData.items || []).filter((video) => {
   const id = video.contentDetails?.videoId;
+  if (!id) return false;
   const duration = durations[id];
-  const isValid = id && video.snippet && getVideoDurationInSeconds(duration) >= 120;
+  const isValid = video.snippet && getVideoDurationInSeconds(duration) >= 120;
   return isValid;
 });
 

@@ -1,7 +1,30 @@
 // ✅ PATCHED: /app/api/playlists/route.ts
 // Refactored to support proper server-side caching with Cache-Control header
 
-import { NextRequest, NextResponse } from "next/server";
+import { NextResponse } from "next/server";
+import type { YouTubeVideo } from "@/types/youtube";
+
+interface PlaylistListResponse {
+  items?: Array<{
+    id?: string;
+    snippet?: {
+      title?: string;
+    };
+  }>;
+}
+
+interface PlaylistItemsResponse {
+  items?: YouTubeVideo[];
+}
+
+interface VideoDetailsResponse {
+  items?: Array<{
+    id?: string;
+    contentDetails?: {
+      duration?: string;
+    };
+  }>;
+}
 
 function getVideoDurationInSeconds(duration: string | undefined): number {
   if (!duration) return 0;
@@ -13,7 +36,7 @@ function getVideoDurationInSeconds(duration: string | undefined): number {
   return hours * 3600 + minutes * 60 + seconds;
 }
 
-export async function GET(request: NextRequest) {
+export async function GET() {
   const apiKey = process.env.YOUTUBE_API_KEY;
   const channelId = process.env.YOUTUBE_CHANNEL_ID;
   if (!apiKey || !channelId) {
@@ -23,19 +46,20 @@ export async function GET(request: NextRequest) {
     const playlistRes = await fetch(
       `https://www.googleapis.com/youtube/v3/playlists?part=snippet&channelId=${channelId}&maxResults=50&key=${apiKey}`
     );
-    const playlistData = await playlistRes.json();
+    const playlistData: PlaylistListResponse = await playlistRes.json();
     const playlists = await Promise.all(
-      (playlistData.items || []).map(async (playlist: any) => {
+      (playlistData.items || []).map(async (playlist) => {
       const playlistId = playlist.id;
+      if (!playlistId) return null;
 
       const playlistItemsRes = await fetch(
         `https://www.googleapis.com/youtube/v3/playlistItems?part=snippet,contentDetails&maxResults=50&playlistId=${playlistId}&key=${apiKey}`
       );
-      const playlistItems = await playlistItemsRes.json();
+      const playlistItems: PlaylistItemsResponse = await playlistItemsRes.json();
 
       const videoIds = (playlistItems.items || [])
-        .map((v: any) => v.contentDetails?.videoId)
-        .filter(Boolean)
+        .map((video) => video.contentDetails?.videoId)
+        .filter((id): id is string => Boolean(id))
         .join(",");
 
       if (!videoIds) return null;
@@ -43,14 +67,16 @@ export async function GET(request: NextRequest) {
       const videoDetailsRes = await fetch(
         `https://www.googleapis.com/youtube/v3/videos?part=contentDetails&id=${videoIds}&key=${apiKey}`
       );
-      const videoDetails = await videoDetailsRes.json();
+      const videoDetails: VideoDetailsResponse = await videoDetailsRes.json();
 
       const durations: Record<string, string> = {};
-      (videoDetails.items || []).forEach((v: any) => {
-        durations[v.id] = v.contentDetails?.duration || "PT0M0S";
+      (videoDetails.items || []).forEach((video) => {
+        if (video.id) {
+          durations[video.id] = video.contentDetails?.duration || "PT0M0S";
+        }
       });
 
-      const filteredVideos = (playlistItems.items || []).filter((video: any) => {
+      const filteredVideos = (playlistItems.items || []).filter((video) => {
         const id = video.contentDetails?.videoId;
         return id && video.snippet && getVideoDurationInSeconds(durations[id]) >= 120;
       });
