@@ -53,7 +53,7 @@ export const metadata: Metadata = {
     images: ["/CSEGuruLogo.png"],
   },
   icons: {
-    icon: "/CSEGuruLogo.png",
+    icon: "/favicon.ico",
   },
 };
 
