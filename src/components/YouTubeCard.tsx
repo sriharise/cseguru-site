@@ -38,8 +38,8 @@ export default function YouTubeCard({ video }: VideoCardProps) {
 const videoUrl = `https://www.youtube.com/watch?v=${videoId}`;
 
   return (
-    <div className="bg-white text-black rounded-lg shadow p-4 h-full flex flex-col gap-4 mb-2.5 mt-3 mx-3">
-      <h3 className="text-sm font-semibold text-center text-black">
+    <div className="mb-2.5 mt-3 flex h-full flex-col gap-4 rounded-lg border border-slate-700/80 bg-gradient-to-br from-slate-800 to-slate-900 p-4 text-slate-100 shadow-lg shadow-black/10">
+      <h3 className="text-center text-sm font-semibold text-slate-100">
         {title}
       </h3>
 
@@ -57,11 +57,11 @@ const videoUrl = `https://www.youtube.com/watch?v=${videoId}`;
             className="rounded-md w-full"
           />
           <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 rounded-full bg-white p-1 group-hover:scale-110 group-hover:opacity-100 transition duration-300">
-            <PlayCircle className="w-10 h-10 text-red-600 opacity-80" />
+            <PlayCircle className="w-10 h-10 text-amber-400 opacity-90" />
           </div>
         </a>
         {watchDuration && (
-          <div className="text-xs pt-2 text-center text-orange-500 bg-white bg-opacity-80 rounded px-2 py-1">
+          <div className="rounded bg-slate-950/60 px-2 py-1 pt-2 text-center text-sm text-amber-300">
             {watchDuration}
           </div>
         )}

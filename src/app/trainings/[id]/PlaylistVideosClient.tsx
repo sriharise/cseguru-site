@@ -5,9 +5,14 @@ import { Play } from "lucide-react";
 import Link from "next/link";
 import type { YouTubeVideo } from "@/types/youtube";
 
-export default function PlaylistVideosClient({ playlistId }: { playlistId: string }) {
+export default function PlaylistVideosClient({
+  playlistId,
+  playlistTitle,
+}: {
+  playlistId: string;
+  playlistTitle: string;
+}) {
   const [videos, setVideos] = useState<YouTubeVideo[]>([]);
-  const [playlistTitle, setPlaylistTitle] = useState("");
 
   useEffect(() => {
     const fetchVideos = async () => {
@@ -16,18 +21,7 @@ export default function PlaylistVideosClient({ playlistId }: { playlistId: strin
       setVideos(data.videos || []);
     };
 
-    const fetchTitle = async () => {
-      const apiKey = process.env.NEXT_PUBLIC_YOUTUBE_API_KEY;
-      const res = await fetch(
-        `https://www.googleapis.com/youtube/v3/playlists?part=snippet&id=${playlistId}&key=${apiKey}`
-      );
-      const data = await res.json();
-      const title = data.items?.[0]?.snippet?.title || "Playlist";
-      setPlaylistTitle(title);
-    };
-
     fetchVideos();
-    fetchTitle();
   }, [playlistId]);
 
   return (

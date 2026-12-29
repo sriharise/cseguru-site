@@ -1,114 +1,202 @@
-export const metadata = {
-  title: "About Us | CSE Guru",
-  description:
-    "Learn about CSE Guru — an educational platform dedicated to simplifying computer science for students and teachers. Discover our mission, vision, and story.",
-  keywords: [
-    "CSE Guru",
-    "About CSE Guru",
-    "Computer Science Education",
-    "Teaching Technology",
-    "CS Tutorials",
-    "Learning Platform India",
-    "EdTech Tamil Nadu",
-  ],
-  openGraph: {
-    title: "About Us | CSE Guru",
-    description:
-      "CSE Guru is an educational platform dedicated to simplifying computer science for students and teachers. Learn about our mission and journey.",
-    url: "https://www.cseguru.com/about",
-    siteName: "CSE Guru",
-    images: [
-      {
-        url: "https://www.cseguru.com/aboutus.png",
-        width: 900,
-        height: 285,
-        alt: "About CSE Guru Banner",
-      },
-    ],
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "About Us | CSE Guru",
-    description:
-      "Simplifying computer science education for students and teachers. Learn about CSE Guru’s story and values.",
-    images: ["https://www.cseguru.com/aboutus.png"],
-  },
-};
+import Link from "next/link";
+import { createPageMetadata } from "@/lib/seo";
+import {
+  BookOpenCheck,
+  Brain,
+  Lightbulb,
+  Play,
+  Sparkles,
+  UsersRound,
+} from "lucide-react";
 
+export const metadata = createPageMetadata({
+  title: "About Us",
+  description:
+    "Learn about CSE Guru's approach to clear, practical computer science education for students, teachers, GATE aspirants, and curious learners.",
+  path: "/about",
+  image: "/aboutus.png",
+  imageAlt: "About CSE Guru",
+});
+
+const approach = [
+  {
+    icon: Brain,
+    title: "Understand the why",
+    description:
+      "Build understanding step by step, so important ideas make sense beyond memorizing an answer.",
+  },
+  {
+    icon: Lightbulb,
+    title: "Learn with examples",
+    description:
+      "Connect concepts to worked examples and problem-solving walkthroughs you can follow along with.",
+  },
+  {
+    icon: BookOpenCheck,
+    title: "Revise at your pace",
+    description:
+      "Use complete playlists for focused study and short videos when you need a quick refresher.",
+  },
+];
+
+const learners = [
+  "Students building their computer science foundations",
+  "GATE and university exam learners revising core subjects",
+  "Teachers looking for useful classroom references",
+  "Curious learners who want to understand how computing works",
+];
 
 export default function AboutPage() {
   return (
-    <div className="bg-white text-gray-800">
-      {/* Hero Banner */}
-      <section
-  className="relative w-full h-[285px] bg-cover bg-center shadow-md"
-  style={{ backgroundImage: "url('/aboutus.png')" }}
->
-  <div className="absolute inset-0 flex items-center justify-center">
-    <div
-      className="px-5 py-4 rounded-xl text-center max-w-3xl backdrop-blur-xs"
-      style={{
-        backgroundColor: "rgba(59, 189, 4, 0.5)", // semi-transparent dark glass
-      }}
-    >
-      <h1 className="text-4xl md:text-5xl text-gray-800 font-bold drop-shadow-sm">
-        About CSE Guru
-      </h1>
-      <p className="mt-3 text-lg text-gray-800 drop-shadow-xs">
-        Spark curiosity. Simplify learning. Empower future tech minds.
-      </p>
-    </div>
-  </div>
-</section>
-
-
-      {/* About Content */}
-      <section className="max-w-5xl mx-auto px-4 py-12 space-y-8">
-        <div className="space-y-4">
-          <h2 className="text-2xl font-semibold text-green-700">Empowering the Next Generation of Tech Minds</h2>
-          <p>
-            At <strong>CSE Guru</strong>, we believe in making computer science education <em>simple, accessible, and impactful</em>.
-            Whether you&apos;re a student just starting out or a teacher looking for reliable resources, we’re here to help you succeed.
+    <div className="pb-12">
+      <section className="relative isolate overflow-hidden border-b border-slate-800 bg-[radial-gradient(ellipse_at_top,rgba(93,56,151,0.28),transparent_65%)]">
+        <div className="mx-auto max-w-5xl px-4 py-16 text-center sm:py-20">
+          <div className="mx-auto mb-5 inline-flex items-center gap-2 rounded-full border border-violet-400/25 bg-slate-900/80 px-4 py-1.5 text-xs font-semibold text-slate-200">
+            <Sparkles aria-hidden="true" className="h-4 w-4 text-amber-400" />
+            Built for curious minds
+          </div>
+          <h1 className="bg-gradient-to-r from-fuchsia-400 via-violet-300 to-sky-300 bg-clip-text text-4xl font-bold tracking-tight text-transparent sm:text-5xl">
+            Computer science, made clear.
+          </h1>
+          <p className="mx-auto mt-4 max-w-2xl text-base leading-7 text-slate-300 sm:text-lg">
+            CSE Guru helps make challenging computer science topics easier to explore—with
+            thoughtful explanations, practical examples, and learning you can revisit anytime.
           </p>
+          <div className="mt-7 flex flex-wrap justify-center gap-3">
+            <Link
+              href="/trainings"
+              className="rounded-lg bg-amber-400 px-5 py-2.5 text-sm font-bold text-slate-950 transition hover:bg-amber-300"
+            >
+              Explore courses
+            </Link>
+            <Link
+              href="/shorts"
+              className="inline-flex items-center gap-2 rounded-lg border border-slate-600 bg-slate-900/70 px-5 py-2.5 text-sm font-semibold text-white transition hover:border-slate-400 hover:bg-slate-800"
+            >
+              <Play aria-hidden="true" className="h-4 w-4" />
+              Discover Shorts
+            </Link>
+          </div>
         </div>
+      </section>
 
-        <div className="space-y-4">
-          <h3 className="text-xl font-semibold text-green-700">🎓 What We Do</h3>
-          <ul className="list-disc list-inside ml-2 space-y-1">
-            <li>Curate high-quality, topic-based computer science tutorials</li>
-            <li>Break down complex subjects into bite-sized lessons</li>
-            <li>Provide study materials, tips, and insights from experienced educators</li>
-            <li>Continuously evolve based on your feedback</li>
+      <section className="mx-auto grid max-w-6xl gap-5 px-4 pt-10 md:grid-cols-[1.4fr_1fr] md:pt-14">
+        <div className="rounded-2xl border border-slate-800 bg-slate-900/60 p-6 sm:p-8">
+          <p className="text-xs font-bold uppercase tracking-[0.16em] text-sky-300">Why CSE Guru</p>
+          <h2 className="mt-3 text-2xl font-bold text-white sm:text-3xl">
+            Make hard concepts feel approachable.
+          </h2>
+          <div className="mt-4 space-y-4 text-sm leading-7 text-slate-300 sm:text-base">
+            <p>
+              Computer science is full of powerful ideas, but they can feel difficult when the
+              explanation skips a step. CSE Guru is built around making those steps visible and
+              helping learners connect the theory to the way problems are solved.
+            </p>
+            <p>
+              Our goal is to support lasting understanding—not just a quick answer. Learn a topic
+              in a full playlist, revisit a worked example, or use a short lesson to refresh your
+              memory before moving on.
+            </p>
+          </div>
+        </div>
+        <aside className="rounded-2xl border border-violet-400/20 bg-gradient-to-br from-violet-500/10 via-slate-900 to-slate-900 p-6 sm:p-8">
+          <div className="grid h-11 w-11 place-items-center rounded-xl bg-violet-400/15 text-violet-300">
+            <UsersRound aria-hidden="true" className="h-5 w-5" />
+          </div>
+          <h2 className="mt-4 text-xl font-bold text-white">Learning is for everyone</h2>
+          <p className="mt-3 text-sm leading-6 text-slate-300">
+            Whether you are beginning with the basics, preparing for an exam, teaching a class, or
+            simply curious about technology, you can learn at your own pace and return whenever
+            you need.
+          </p>
+          <ul className="mt-5 space-y-3">
+            {learners.map((learner) => (
+              <li key={learner} className="flex gap-2.5 text-sm leading-5 text-slate-200">
+                <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-amber-400" />
+                {learner}
+              </li>
+            ))}
           </ul>
-        </div>
+        </aside>
+      </section>
 
-        <div className="space-y-4">
-          <h3 className="text-xl font-semibold text-green-700">🧑‍🏫 Why We Do It</h3>
-          <p>
-            Our goal is to <strong>simplify learning</strong>—not just for passing exams, but for building confidence and long-term understanding.
+      <section className="mx-auto max-w-6xl px-4 pt-10 sm:pt-14">
+        <div className="mb-5 max-w-2xl">
+          <p className="text-xs font-bold uppercase tracking-[0.16em] text-sky-300">Our approach</p>
+          <h2 className="mt-2 text-2xl font-bold text-white sm:text-3xl">
+            Learn it. See it. Use it.
+          </h2>
+        </div>
+        <div className="grid gap-4 md:grid-cols-3">
+          {approach.map(({ icon: Icon, title, description }) => (
+            <article
+              key={title}
+              className="rounded-xl border border-slate-800 bg-gradient-to-br from-slate-800/80 to-slate-900 p-5"
+            >
+              <span className="grid h-10 w-10 place-items-center rounded-lg bg-sky-400/10 text-sky-300">
+                <Icon aria-hidden="true" className="h-5 w-5" />
+              </span>
+              <h3 className="mt-4 text-lg font-bold text-white">{title}</h3>
+              <p className="mt-2 text-sm leading-6 text-slate-400">{description}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="mx-auto grid max-w-6xl gap-5 px-4 pt-10 sm:pt-14 md:grid-cols-2">
+        <article className="rounded-2xl border border-slate-800 bg-slate-900/60 p-6 sm:p-8">
+          <h2 className="text-xl font-bold text-white">What you can explore</h2>
+          <p className="mt-3 text-sm leading-6 text-slate-400">
+            From foundational topics to exam-focused walkthroughs, explore the subjects and
+            formats that fit your next learning goal.
           </p>
-        </div>
-
-        <div className="space-y-4">
-          <h3 className="text-xl font-semibold text-green-700">📺 Where It Started</h3>
-          <p>
-            CSE Guru began as a passion project by a teacher–technologist couple. What started as a humble YouTube channel has become
-            a learning hub, thanks to your support.
+          <div className="mt-5 flex flex-wrap gap-2">
+            {["Algorithms & DSA", "Operating Systems", "Compiler Design", "GATE CSE", "Quick revision"].map(
+              (topic) => (
+                <span
+                  key={topic}
+                  className="rounded-full border border-slate-700 bg-slate-800/70 px-3 py-1.5 text-xs font-medium text-slate-200"
+                >
+                  {topic}
+                </span>
+              )
+            )}
+          </div>
+        </article>
+        <article className="rounded-2xl border border-slate-800 bg-slate-900/60 p-6 sm:p-8">
+          <h2 className="text-xl font-bold text-white">A little about our beginning</h2>
+          <p className="mt-3 text-sm leading-7 text-slate-300">
+            CSE Guru began as a passion project by a teacher–technologist couple. What started as
+            a YouTube channel grew into a learning hub shaped by the questions and interests of
+            its learners.
           </p>
-        </div>
+          <p className="mt-3 text-sm leading-7 text-slate-300">
+            We continue to create resources to make computer science clearer, more practical, and
+            easier to revisit.
+          </p>
+        </article>
+      </section>
 
-        <div className="space-y-4">
-          <h3 className="text-xl font-semibold text-green-700">👥 Who Is It For</h3>
-          <ul className="list-disc list-inside ml-2 space-y-1">
-            <li>College and school students in CS/IT</li>
-            <li>Teachers seeking quality reference content</li>
-            <li>Anyone curious about technology and coding</li>
-          </ul>
-        </div>
-
-        <div className="text-center pt-6">
-          <p className="text-lg font-medium text-green-800">Let’s grow together. Subscribe. Share. Spark Curiosity with <strong>CSE Guru</strong>! 🚀</p>
+      <section className="mx-auto max-w-6xl px-4 pt-10 sm:pt-14">
+        <div className="rounded-2xl border border-amber-300/20 bg-gradient-to-r from-amber-400/10 via-violet-500/10 to-sky-500/10 px-6 py-8 text-center sm:px-10">
+          <h2 className="text-2xl font-bold text-white sm:text-3xl">Ready to learn something new?</h2>
+          <p className="mx-auto mt-3 max-w-xl text-sm leading-6 text-slate-300 sm:text-base">
+            Pick a topic, follow your curiosity, and learn one clear idea at a time.
+          </p>
+          <div className="mt-6 flex flex-wrap justify-center gap-3">
+            <Link
+              href="/trainings"
+              className="rounded-lg bg-amber-400 px-5 py-2.5 text-sm font-bold text-slate-950 transition hover:bg-amber-300"
+            >
+              Browse playlists
+            </Link>
+            <Link
+              href="/contact"
+              className="rounded-lg border border-slate-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:border-slate-400 hover:bg-slate-800/70"
+            >
+              Get in touch
+            </Link>
+          </div>
         </div>
       </section>
     </div>

@@ -3,6 +3,7 @@ export interface YouTubeVideo {
   snippet?: {
     title?: string;
     description?: string;
+    publishedAt?: string;
     thumbnails?: {
       medium?: {
         url?: string;

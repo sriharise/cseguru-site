@@ -1,44 +1,44 @@
-// src/components/Testimonials.tsx
-import React from 'react';
+import React from "react";
+import { Quote } from "lucide-react";
 
 const testimonials = [
   {
-    name: 'Anjali R.',
-    role: 'GATE Aspirant',
+    name: "Anjali R.",
+    role: "GATE Aspirant",
     feedback:
-      'CSE Guru helped me build a solid foundation in DSA and TOC. The explanations are super clear and exam-focused!',
+      "CSE Guru helped me build a solid foundation in DSA and TOC. The explanations are super clear and exam-focused!",
   },
   {
-    name: 'Karthik M.',
-    role: 'Computer Science Student',
+    name: "Karthik M.",
+    role: "Computer Science Student",
     feedback:
-      'I never thought OS and Algorithms could be this easy to understand. The playlists are gold!',
+      "I never thought OS and Algorithms could be this easy to understand. The playlists are gold!",
   },
   {
-    name: 'Sowmya D.',
-    role: 'University Topper',
+    name: "Sowmya D.",
+    role: "University Topper",
     feedback:
-      'These courses helped me revise fast before my semester exams. Can’t wait for more series!'
+      "These courses helped me revise fast before my semester exams. Can’t wait for more series!",
   },
 ];
 
-const Testimonials: React.FC = () => {
-  return (
-    <section style={{ background: 'linear-gradient(to bottom, rgba(251, 99, 4, 0.2), rgba(251, 99, 4, 0.1))' }} className='py-12 rounded-2xl overflow-hidden'>
-      <div className="max-w-6xl mx-auto px-4">
-        <h3 className="text-2xl font-semibold text-center mb-10 text-[#00768B]">What Learners Say</h3>
-        <div className="grid gap-8 md:grid-cols-3">
-          {testimonials.map((t, i) => (
-            <div key={i} className="bg-white p-6 rounded-xl shadow hover:shadow-md transition">
-              <p className="text-gray-700 italic mb-4">“{t.feedback}”</p>
-              <p className="text-[#FFBD33] text-[32px] font-bold">{t.name}</p>
-              <p className="text-sm text-gray-500">{t.role}</p>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-};
+const Testimonials: React.FC = () => (
+  <section className="mx-auto max-w-6xl px-4 pt-8 sm:pt-10">
+    <h2 className="mb-4 text-xl font-bold tracking-tight text-white sm:text-2xl">What Learners Say</h2>
+    <div className="grid gap-3 md:grid-cols-3">
+      {testimonials.map((testimonial) => (
+        <article
+          key={testimonial.name}
+          className="rounded-xl border border-slate-700/80 bg-gradient-to-br from-slate-800 to-slate-900 p-4 shadow-lg shadow-black/10"
+        >
+          <Quote aria-hidden="true" className="mb-2 h-5 w-5 fill-amber-400 text-amber-400" />
+          <p className="text-base leading-relaxed text-slate-200">{testimonial.feedback}</p>
+          <p className="mt-4 text-base font-bold text-white">— {testimonial.name}</p>
+          <p className="mt-0.5 text-xs text-slate-400">{testimonial.role}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+);
 
 export default Testimonials;

@@ -1,35 +1,28 @@
 // src/app/page.tsx
 import React from 'react';
 import WelcomeSection from '@/components/WelcomeSection';
-import Carousel from '@/components/Carousel';
+import CoreCourseTracks from '@/components/CoreCourseTracks';
 import CourseCards from '@/components/CourseCards';
+import ExamRevision from '@/components/ExamRevision';
 import Testimonials from '@/components/Testimonials';
+import HomeFaq from '@/components/HomeFaq';
+import { createPageMetadata } from "@/lib/seo";
 
-export const metadata = {
-  title: "CSE Guru – Learn CS the Smart Way",
+export const metadata = createPageMetadata({
+  title: "Computer Science Tutorials, DSA & GATE CS",
   description:
-    "Master core CS topics like DSA, GATE prep, OS and more. Learn interactively with CSE Guru.",
-  keywords: [
-    "CSE Guru",
-    "computer science tutorials",
-    "DSA",
-    "GATE CS",
-    "algorithms",
-    "TOC",
-    "operating systems",
-  ],
-};
-
+    "Learn data structures and algorithms, operating systems, compiler design, and C programming with clear video lessons for students and GATE CS aspirants.",
+  path: "/",
+});
 
 const HomePage: React.FC = () => {
   return (
-    <div>
-      <Carousel />
-
+    <div className="pb-10">
       <WelcomeSection />
-
+      <CoreCourseTracks />
       <CourseCards />
-
+      <ExamRevision />
+      <HomeFaq />
       <Testimonials />
     </div>
   );
